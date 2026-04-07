@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 flex justify-center items-center h-screen text-white">
+  <form id="form" class="bg-gray-800 p-6 rounded-lg shadow-lg w-96">
+    <h2 class="text-xl font-bold mb-4 text-center text-purple-400">Guardar Nota</h2>
+    <input name="nombre" placeholder="Nombre" class="w-full bg-gray-700 border px-3 py-2 mb-3 rounded" required>
+    <textarea name="descripcion" placeholder="Descripción" class="w-full bg-gray-700 border px-3 py-2 mb-3 rounded"></textarea>
+    <input name="nota" type="number" placeholder="Nota" class="w-full bg-gray-700 border px-3 py-2 mb-3 rounded">
+    <button class="w-full bg-purple-600 py-2 rounded hover:bg-purple-700">Guardar</button>
+    <a href="/notas.html" class="block text-center mt-3 text-purple-400">Ver notas</a>
+  </form>
+
+  <script>
+    document.getElementById("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      await fetch("/api/notas", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      window.location = "/notas.html";
+    });
+  </script>
+</body>
+</html>

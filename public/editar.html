@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 flex justify-center items-center h-screen text-white">
+<form id="form" class="bg-gray-800 p-6 rounded-lg shadow-lg w-96">
+  <h2 class="text-xl font-bold mb-4 text-center text-green-400">Editar Nota</h2>
+  <input name="nombre" class="w-full bg-gray-700 border px-3 py-2 mb-3 rounded">
+  <textarea name="descripcion" class="w-full bg-gray-700 border px-3 py-2 mb-3 rounded"></textarea>
+  <input name="nota" type="number" class="w-full bg-gray-700 border px-3 py-2 mb-3 rounded">
+  <button class="w-full bg-green-600 py-2 rounded hover:bg-green-700">Actualizar</button>
+</form>
+
+<script>
+const id = new URLSearchParams(location.search).get("id");
+async function cargar() {
+  const res = await fetch("/api/notas/" + id);
+  const n = await res.json();
+  form.nombre.value = n.nombre;
+  form.descripcion.value = n.descripcion;
+  form.nota.value = n.nota;
+}
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  await fetch("/api/notas/" + id, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+  window.location = "/notas.html";
+});
+cargar();
+</script>
+</body>
+</html>
